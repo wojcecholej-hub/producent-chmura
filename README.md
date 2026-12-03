@@ -8,7 +8,7 @@ Odświeżone: 03.12.2026 18:36
 |---|---|---|
 | czw 03.12 10:00 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/DgetzSlB4R4/) |
 | czw 03.12 18:00 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/DgfkuGBh5QY/) |
-| czw 03.12 19:00 | czeka |  |
+| czw 03.12 19:00 | przygotowuję |  |
 | pt 04.12 10:00 | czeka |  |
 | nd 06.12 10:00 | czeka |  |
 | wt 08.12 10:00 | czeka |  |
