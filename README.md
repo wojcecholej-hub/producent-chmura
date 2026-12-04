@@ -9,7 +9,7 @@ Odświeżone: 04.12.2026 10:00
 | czw 03.12 10:00 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/DgetzSlB4R4/) |
 | czw 03.12 18:00 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/DgfkuGBh5QY/) |
 | czw 03.12 19:00 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/DgfrlPrzNBW/) |
-| pt 04.12 10:00 | publikuję |  |
+| pt 04.12 10:00 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/DghSr--hTOJ/) |
 | nd 06.12 10:00 | czeka |  |
 | wt 08.12 10:00 | czeka |  |
 | czw 10.12 18:00 | czeka |  |
