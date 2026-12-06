@@ -6,7 +6,7 @@ Odświeżone: 06.12.2026 10:00
 
 | Termin | Stan | Post |
 |---|---|---|
-| nd 06.12 10:00 | publikuję |  |
+| nd 06.12 10:00 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/DgmcLO-zjD7/) |
 | nd 06.12 17:00 | czeka |  |
 | wt 08.12 10:00 | czeka |  |
 | czw 10.12 18:00 | czeka |  |
