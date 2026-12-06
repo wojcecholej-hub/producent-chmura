@@ -7,7 +7,7 @@ Odświeżone: 06.12.2026 09:36
 | Termin | Stan | Post |
 |---|---|---|
 | pt 04.12 10:00 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/DghSr--hTOJ/) |
-| nd 06.12 10:00 | czeka |  |
+| nd 06.12 10:00 | przygotowuję |  |
 | nd 06.12 17:00 | czeka |  |
 | wt 08.12 10:00 | czeka |  |
 | czw 10.12 18:00 | czeka |  |
