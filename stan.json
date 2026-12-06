@@ -1053,9 +1053,10 @@
    "zmieniono": 1796504107
   },
   "f0afb77de6f032ef235136116e230eb3": {
-   "stan": "tworzy",
+   "stan": "kontener",
    "kiedy": 1796572800,
-   "zmieniono": 1796571375
+   "zmieniono": 1796571466,
+   "kontener": "18124252973600619"
   }
  }
 }
