@@ -6,7 +6,7 @@ Odświeżone: 10.12.2026 17:36
 
 | Termin | Stan | Post |
 |---|---|---|
-| czw 10.12 18:00 | czeka |  |
+| czw 10.12 18:00 | przygotowuję |  |
 | czw 10.12 19:00 | czeka |  |
 | pt 11.12 10:00 | czeka |  |
 | sob 12.12 15:00 | czeka |  |
