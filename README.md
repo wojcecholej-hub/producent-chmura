@@ -6,7 +6,7 @@ Odświeżone: 10.12.2026 18:00
 
 | Termin | Stan | Post |
 |---|---|---|
-| czw 10.12 18:00 | publikuję |  |
+| czw 10.12 18:00 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/DgxmaLchsBP/) |
 | czw 10.12 19:00 | czeka |  |
 | pt 11.12 10:00 | czeka |  |
 | sob 12.12 15:00 | czeka |  |
