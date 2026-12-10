@@ -2,11 +2,10 @@
 
 Automat publikuje zaplanowane rolki o terminie (laptop może być wyłączony). Treść kolejki jest zaszyfrowana.
 
-Odświeżone: 10.12.2026 07:40
+Odświeżone: 10.12.2026 13:14
 
 | Termin | Stan | Post |
 |---|---|---|
-| wt 08.12 10:00 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/Dgrlw_IOCUS/) |
 | czw 10.12 18:00 | czeka |  |
 | czw 10.12 19:00 | czeka |  |
 | pt 11.12 10:00 | czeka |  |
