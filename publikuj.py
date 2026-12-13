@@ -225,6 +225,7 @@ def wpisy() -> dict[str, dict]:
     return wynik
 
 
+DUBEL_ZWLOKA_S = 180  # po terminie: czas dla Meta Business Suite na wypuszczenie tej samej rolki (straż dubli)
 MAKS_PROB = 6  # przejściowe błędy (sieć, 5xx) – potem „błąd” i alarm
 
 
@@ -345,6 +346,21 @@ def obrot(start_przebiegu: bool = False) -> None:
             pull()
             if anulowany(id_):
                 break
+        # Straż dubli (13.12.2026): ta sama rolka bywała też zaplanowana w Meta Business Suite i wychodziła 2× (4, 11, 13.12).
+        # Czekamy chwilę, aż Meta wypuści swoją, i nie publikujemy, gdy post z tym opisem już jest na Instagramie.
+        if not anulowany(id_):
+            time.sleep(DUBEL_ZWLOKA_S)
+            pull()
+            if jest := juz_jest(w, token):
+                stan = wczytaj_stan()
+                S = stan["stany"]
+                s = S[id_]
+                s.update(stan="anulowane", media=jest["media"], link=jest["link"], blad="", zmieniono=teraz(),
+                         uwaga="Dubel zatrzymany: rolka z tym opisem już jest na Instagramie (np. z Meta Business Suite).")
+                usun_pliki(id_)
+                log(f"{id_}: dubel zatrzymany, już jest {jest['link']}")
+                zapisz(stan, f"{id_}: dubel zatrzymany")
+                continue
         # Od tego miejsca brak pewności = brak ponowienia.
         while True:
             pull()
