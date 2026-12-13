@@ -7,7 +7,7 @@ Odświeżone: 13.12.2026 10:00
 | Termin | Stan | Post |
 |---|---|---|
 | sob 12.12 15:00 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/Dg2bS3bypzV/) |
-| nd 13.12 10:00 | publikuję |  |
+| nd 13.12 10:00 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/Dg4dvksij61/) |
 | nd 13.12 17:00 | czeka |  |
 | nd 13.12 18:00 | czeka |  |
 | wt 15.12 10:00 | czeka |  |
