@@ -208,9 +208,9 @@
    "blad": ""
   },
   "2e15ef5dc99555103cc116988d647054": {
-   "stan": "czeka",
+   "stan": "anulowane",
    "kiedy": 1797584400,
-   "zmieniono": 1795120900
+   "zmieniono": 1797165774
   },
   "46182ccdc9030c38308347d1f4aaa223": {
    "stan": "opublikowane",
@@ -233,14 +233,14 @@
    "blad": ""
   },
   "9da0f21f93d43b82c9428acea2a4d908": {
-   "stan": "czeka",
+   "stan": "anulowane",
    "kiedy": 1797325200,
-   "zmieniono": 1795120900
+   "zmieniono": 1797165774
   },
   "9e611914b28ffe1abc29139e3b5a134c": {
-   "stan": "czeka",
+   "stan": "anulowane",
    "kiedy": 1797498000,
-   "zmieniono": 1795120900
+   "zmieniono": 1797165774
   },
   "c535f94ab362af8eda01eb4c7e861c9c": {
    "stan": "opublikowane",
@@ -1121,6 +1121,11 @@
    "stan": "czeka",
    "kiedy": 1797177600,
    "zmieniono": 1797125840
+  },
+  "066a0d2fa138bcc03ece088705d47ff2": {
+   "stan": "czeka",
+   "kiedy": 1797530400,
+   "zmieniono": 1797165774
   }
  }
 }
