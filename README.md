@@ -2,14 +2,17 @@
 
 Automat publikuje zaplanowane rolki o terminie (laptop może być wyłączony). Treść kolejki jest zaszyfrowana.
 
-Odświeżone: 15.12.2026 21:12
+Odświeżone: 16.12.2026 02:46
 
 | Termin | Stan | Post |
 |---|---|---|
 | czw 17.12 18:00 | czeka |  |
 | czw 17.12 19:00 | czeka |  |
 | wt 22.12 18:00 | czeka |  |
+| wt 05.01 10:00 | czeka |  |
 | czw 07.01 18:00 | czeka |  |
+| pt 08.01 10:00 | czeka |  |
+| wt 12.01 10:00 | czeka |  |
 | czw 14.01 18:00 | czeka |  |
 | czw 21.01 18:00 | czeka |  |
 | czw 28.01 18:00 | czeka |  |
