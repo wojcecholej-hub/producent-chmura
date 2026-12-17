@@ -6,7 +6,7 @@ Odświeżone: 17.12.2026 18:06
 
 | Termin | Stan | Post |
 |---|---|---|
-| czw 17.12 18:00 | publikuję |  |
+| czw 17.12 18:00 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/DhDqylqMCsD/) |
 | czw 17.12 19:00 | czeka |  |
 | wt 22.12 18:00 | czeka |  |
 | wt 05.01 10:00 | czeka |  |
