@@ -1168,9 +1168,14 @@
    "zmieniono": 1797385583
   },
   "6f10823162b13bee0bea263395691bbe": {
+   "stan": "anulowane",
+   "kiedy": 1797782400,
+   "zmieniono": 1797737380
+  },
+  "b6d4a7bc25960e4d2d59192ac0de01ab": {
    "stan": "czeka",
    "kiedy": 1797782400,
-   "zmieniono": 1797717417
+   "zmieniono": 1797737380
   }
  }
 }
