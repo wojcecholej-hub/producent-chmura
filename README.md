@@ -2,11 +2,11 @@
 
 Automat publikuje zaplanowane rolki o terminie (laptop może być wyłączony). Treść kolejki jest zaszyfrowana.
 
-Odświeżone: 22.12.2026 18:03
+Odświeżone: 22.12.2026 18:04
 
 | Termin | Stan | Post |
 |---|---|---|
-| wt 22.12 18:00 | publikuję |  |
+| wt 22.12 18:00 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/DhQf2Nih5Nf/) |
 | wt 05.01 10:00 | czeka |  |
 | czw 07.01 18:00 | czeka |  |
 | pt 08.01 10:00 | czeka |  |
