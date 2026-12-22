@@ -6,7 +6,7 @@ Odświeżone: 22.12.2026 17:36
 
 | Termin | Stan | Post |
 |---|---|---|
-| wt 22.12 18:00 | czeka |  |
+| wt 22.12 18:00 | przygotowuję |  |
 | wt 05.01 10:00 | czeka |  |
 | czw 07.01 18:00 | czeka |  |
 | pt 08.01 10:00 | czeka |  |
