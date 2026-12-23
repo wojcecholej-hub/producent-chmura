@@ -2,7 +2,7 @@
 
 Automat publikuje zaplanowane rolki o terminie (laptop może być wyłączony). Treść kolejki jest zaszyfrowana.
 
-Odświeżone: 23.12.2026 16:18
+Odświeżone: 23.12.2026 21:51
 
 | Termin | Stan | Post |
 |---|---|---|
