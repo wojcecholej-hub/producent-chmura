@@ -1227,6 +1227,31 @@
    "stan": "czeka",
    "kiedy": 1800608400,
    "zmieniono": 1798385760
+  },
+  "3fa1959a080d4a73abb0f4ec03537046": {
+   "stan": "czeka",
+   "kiedy": 1799060400,
+   "zmieniono": 1798459631
+  },
+  "4e64fd70de1e4052d6371e42c6a42adc": {
+   "stan": "czeka",
+   "kiedy": 1799665200,
+   "zmieniono": 1798459631
+  },
+  "686f4770817d9b4c995ab5f548bd0691": {
+   "stan": "czeka",
+   "kiedy": 1800270000,
+   "zmieniono": 1798459631
+  },
+  "e5a6c5fda15ba84fc8af1caa99b5a073": {
+   "stan": "anulowane",
+   "kiedy": 1798732800,
+   "zmieniono": 1798459631
+  },
+  "ee7e00ee701ad6038f93950a4bba15ea": {
+   "stan": "czeka",
+   "kiedy": 1800874800,
+   "zmieniono": 1798459631
   }
  }
 }
