@@ -2,31 +2,72 @@
 
 Automat publikuje zaplanowane rolki o terminie (laptop może być wyłączony). Treść kolejki jest zaszyfrowana.
 
-Odświeżone: 31.12.2026 13:24
+Odświeżone: 31.12.2026 18:57
 
 | Termin | Stan | Post |
 |---|---|---|
 | pt 01.01 17:00 | czeka |  |
+| pon 04.01 04:00 | czeka |  |
 | pon 04.01 12:00 | czeka |  |
+| wt 05.01 04:00 | czeka |  |
 | wt 05.01 10:00 | czeka |  |
+| śr 06.01 04:00 | czeka |  |
+| czw 07.01 04:00 | czeka |  |
 | czw 07.01 18:00 | czeka |  |
+| pt 08.01 04:00 | czeka |  |
 | pt 08.01 10:00 | czeka |  |
+| pon 11.01 04:00 | czeka |  |
 | pon 11.01 12:00 | czeka |  |
 | wt 12.01 10:00 | czeka |  |
+| śr 13.01 04:00 | czeka |  |
+| czw 14.01 04:00 | czeka |  |
 | czw 14.01 10:00 | czeka |  |
 | czw 14.01 18:00 | czeka |  |
+| pt 15.01 04:00 | czeka |  |
 | pt 15.01 10:00 | czeka |  |
 | pon 18.01 12:00 | czeka |  |
+| wt 19.01 04:00 | czeka |  |
 | wt 19.01 10:00 | czeka |  |
+| śr 20.01 04:00 | czeka |  |
 | śr 20.01 10:00 | czeka |  |
+| czw 21.01 04:00 | czeka |  |
 | czw 21.01 18:00 | czeka |  |
+| pt 22.01 04:00 | czeka |  |
 | pt 22.01 10:00 | czeka |  |
 | pon 25.01 12:00 | czeka |  |
+| wt 26.01 10:00 | czeka |  |
+| śr 27.01 04:00 | czeka |  |
+| śr 27.01 10:00 | czeka |  |
 | czw 28.01 18:00 | czeka |  |
+| pt 29.01 10:00 | czeka |  |
+| pon 01.02 10:00 | czeka |  |
+| pon 01.02 10:30 | czeka |  |
+| wt 02.02 10:00 | czeka |  |
+| śr 03.02 10:00 | czeka |  |
+| czw 04.02 10:00 | czeka |  |
+| czw 04.02 10:30 | czeka |  |
 | czw 04.02 18:00 | czeka |  |
+| pt 05.02 10:00 | czeka |  |
+| pt 05.02 10:30 | czeka |  |
+| pon 08.02 10:00 | czeka |  |
+| pon 08.02 10:30 | czeka |  |
+| śr 10.02 10:00 | czeka |  |
+| czw 11.02 10:00 | czeka |  |
+| czw 11.02 10:30 | czeka |  |
 | czw 11.02 18:00 | czeka |  |
+| pt 12.02 10:00 | czeka |  |
+| pt 12.02 10:30 | czeka |  |
+| wt 16.02 10:00 | czeka |  |
+| wt 16.02 10:30 | czeka |  |
+| śr 17.02 10:00 | czeka |  |
+| czw 18.02 10:00 | czeka |  |
 | czw 18.02 18:00 | czeka |  |
+| pt 19.02 10:00 | czeka |  |
+| pt 19.02 10:30 | czeka |  |
+| nd 21.02 10:30 | czeka |  |
+| śr 24.02 10:00 | czeka |  |
 | czw 25.02 18:00 | czeka |  |
+| pt 26.02 10:30 | czeka |  |
 | czw 04.03 18:00 | czeka |  |
 | czw 11.03 18:00 | czeka |  |
 | czw 18.03 18:00 | czeka |  |
