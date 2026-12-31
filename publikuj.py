@@ -145,6 +145,8 @@ def przygotuj_kontener(w: dict, token: str) -> tuple[str, bool]:
     """Plik z wydania → odszyfrowanie → publiczny adres na kilka minut → kontener z video_url → FINISHED → plik znika.
     18.11.2026: wgrywanie bezpośrednie (rupload) psuje się przy rolkach dłuższych niż ok. 30 s (ProcessingFailedError),
     pobieranie przez adres działa. Nic nie publikuje."""
+    if w.get("typ"):
+        return przygotuj_inne(w, token)
     import secrets
     import tempfile
     katalog = Path(tempfile.mkdtemp(prefix="pobrane-"))  # poza repozytorium: pliki nie mogą trafić do commita
@@ -190,6 +192,8 @@ def przygotuj_kontener(w: dict, token: str) -> tuple[str, bool]:
 
 
 def opublikuj(w: dict, kontener: str, token: str) -> dict:
+    if w.get("typ", "").startswith("fb-"):
+        return zaplanuj_fb(w, kontener, token)
     for proba in range(12):
         try:
             p = graph("POST", w["wersja"], f"{w['ig']}/media_publish", token, creation_id=kontener)
@@ -204,12 +208,166 @@ def opublikuj(w: dict, kontener: str, token: str) -> dict:
         wynik["link"] = graph("GET", w["wersja"], p["id"], token, fields="permalink").get("permalink", "")
     except Blad:
         pass
+    if w.get("typ") == "relacja":
+        wynik["uwaga"] = relacja_fb(w, token)
+        return wynik
     if w.get("komentarz"):
         try:
             graph("POST", w["wersja"], f"{p['id']}/comments", token, message=w["komentarz"])
         except Blad as e:
             wynik["uwaga"] = f"Pierwszy komentarz nie dodany ({e}), dodaj go ręcznie."
     return wynik
+
+
+# --- zdjęcia, relacje i Facebook (31.12.2026) -----------------------------------------------------------------------
+# w["typ"]: „zdjecia” = post albo karuzela na Instagramie, „relacja” = relacja na Instagramie i Facebooku,
+# „fb-zdjecia” / „fb-rolka” = wpis na Stronie. Facebook przyjmuje termin najwyżej 29 dni naprzód, więc „kiedy” to chwila,
+# w której automat oddaje post Facebookowi, a „termin” – prawdziwa godzina publikacji. Brak „typ” = rolka na Instagram, jak dotąd.
+# Zdjęcia przychodzą jako jeden ZIP (01.jpg, 02.jpg…) w pliku <id>.mp4.enc.
+
+def pliki_wpisu(w: dict) -> list[Path]:
+    import tempfile
+    import zipfile
+    katalog = Path(tempfile.mkdtemp(prefix="pobrane-"))
+    sh("gh", "release", "download", TAG, "-p", f"{w['id']}.*", "-D", str(katalog), "--clobber", "-R", REPO)
+    dane = odszyfruj((katalog / f"{w['id']}.mp4.enc").read_bytes())
+    if w["typ"] == "fb-rolka":
+        pliki = [katalog / "rolka.mp4"]
+        pliki[0].write_bytes(dane)
+        if (katalog / f"{w['id']}.jpg.enc").exists():
+            pliki.append(katalog / "okladka.jpg")
+            pliki[1].write_bytes(odszyfruj((katalog / f"{w['id']}.jpg.enc").read_bytes()))
+        return pliki
+    (katalog / "slajdy.zip").write_bytes(dane)
+    with zipfile.ZipFile(katalog / "slajdy.zip") as z:
+        nazwy = sorted(n for n in z.namelist() if "/" not in n and "\\" not in n and n.endswith(".jpg"))
+        for n in nazwy:
+            (katalog / n).write_bytes(z.read(n))
+    if not nazwy:
+        raise Blad("W paczce nie ma zdjęć.")
+    return [katalog / n for n in nazwy]
+
+
+def zdjecie_na_stronie(w: dict, token: str, p: Path) -> str:
+    """Zdjęcie nieopublikowane na Stronie (nikt go nie widzi); potrzebne wpisom FB i jako adres obrazu dla Instagrama."""
+    return graph("POST", w["wersja"], f"{w['strona']}/photos", token, published="false",
+                 _pliki={"source": (p.name, p.read_bytes(), "image/jpeg")})["id"]
+
+
+def czekaj_na_kontener(w: dict, token: str, id_: str) -> None:
+    for _ in range(60):
+        s = graph("GET", w["wersja"], id_, token, fields="status_code,status")
+        if s.get("status_code") == "FINISHED":
+            return
+        if s.get("status_code") in ("ERROR", "EXPIRED"):
+            raise Blad(f"Instagram odrzucił zdjęcie: {s.get('status', '')}")
+        time.sleep(5)
+    raise Blad("Instagram nie przetworzył zdjęcia w 5 minut. Post nie powstał.")
+
+
+def przygotuj_inne(w: dict, token: str) -> tuple[str, bool]:
+    """Wszystko poza publikacją. Wynik: numer kontenera Instagrama albo numery materiałów na Stronie (po przecinku)."""
+    pliki = pliki_wpisu(w)
+    if w["typ"] == "fb-rolka":
+        s = graph("POST", w["wersja"], f"{w['strona']}/video_reels", token, upload_phase="start")
+        with open(pliki[0], "rb") as f:
+            odp = requests.post(s["upload_url"], data=f, timeout=(15, 900), headers={
+                "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(pliki[0].stat().st_size)})
+        if odp.status_code != 200:
+            raise Blad(f"Facebook nie przyjął pliku rolki (HTTP {odp.status_code})", pewny=odp.status_code < 500)
+        if len(pliki) > 1:
+            try:
+                graph("POST", w["wersja"], f"{s['video_id']}/thumbnails", token, is_preferred="true",
+                      _pliki={"source": ("okladka.jpg", pliki[1].read_bytes(), "image/jpeg")})
+            except Blad as e:
+                raise Blad(f"Facebook nie przyjął okładki: {e}", pewny=e.pewny) from None
+        return s["video_id"], len(pliki) > 1
+    zdjecia = [zdjecie_na_stronie(w, token, p) for p in pliki]
+    if w["typ"] == "fb-zdjecia":
+        return ",".join(zdjecia), False
+    adresy = []
+    for z in zdjecia:
+        obrazy = graph("GET", w["wersja"], z, token, fields="images").get("images") or []
+        if not obrazy:
+            raise Blad("Facebook nie podał adresu zdjęcia.", pewny=False)
+        adresy.append(max(obrazy, key=lambda o: o.get("width", 0) * o.get("height", 0))["source"])
+    if w["typ"] == "relacja":
+        k = graph("POST", w["wersja"], f"{w['ig']}/media", token, media_type="STORIES", image_url=adresy[0])["id"]
+        czekaj_na_kontener(w, token, k)
+        return k, False
+    dodatki, jedno, dzieci = dict(w.get("dodatki") or {}), len(adresy) == 1, []
+    for i, a in enumerate(adresy):
+        pola = {"image_url": a, **({"caption": w["opis"]} if jedno else {"is_carousel_item": "true"})}
+        ozn = {"user_tags": dodatki["user_tags"]} if i == 0 and dodatki.get("user_tags") else {}
+        try:
+            dzieci.append(graph("POST", w["wersja"], f"{w['ig']}/media", token, **pola, **ozn)["id"])
+        except Blad as e:
+            if not ozn or not e.pewny:
+                raise
+            log(f"Instagram nie przyjął oznaczenia ({e}) – bez niego")
+            dzieci.append(graph("POST", w["wersja"], f"{w['ig']}/media", token, **pola)["id"])
+    for d in dzieci:
+        czekaj_na_kontener(w, token, d)
+    if jedno:
+        return dzieci[0], False
+    k = graph("POST", w["wersja"], f"{w['ig']}/media", token, media_type="CAROUSEL", children=",".join(dzieci), caption=w["opis"])["id"]
+    czekaj_na_kontener(w, token, k)
+    return k, False
+
+
+def fb_czekajace(w: dict, token: str) -> list[dict]:
+    return graph("GET", w["wersja"], f"{w['strona']}/scheduled_posts", token, limit="100",
+                 fields="id,message,scheduled_publish_time,attachments{target{id}}").get("data", [])
+
+
+def fb_ten_sam(w: dict, posty: list[dict]) -> dict | None:
+    """Ten sam początek opisu i ten sam termin = ten post już czeka na Facebooku."""
+    p = (w.get("opis") or "").strip()[:80]
+    return next((m for m in posty if p and (m.get("message") or "").strip()[:80] == p
+                 and abs(int(m.get("scheduled_publish_time") or 0) - w["termin"]) < 86400), None)
+
+
+def zaplanuj_fb(w: dict, material: str, token: str) -> dict:
+    if w["termin"] - teraz() < 11 * 60:
+        raise Blad("Za późno: Facebook wymaga co najmniej 10 minut zapasu.")
+    if w["typ"] == "fb-rolka":
+        graph("POST", w["wersja"], f"{w['strona']}/video_reels", token, video_id=material, upload_phase="finish",
+              description=w["opis"], video_state="SCHEDULED", scheduled_publish_time=str(w["termin"]))
+        post, link = "", f"https://www.facebook.com/reel/{material}"
+        for _ in range(24):  # rolka dostaje numer posta dopiero po przetworzeniu
+            time.sleep(10)
+            try:
+                post = next((m["id"] for m in fb_czekajace(w, token) if material in [
+                    (a.get("target") or {}).get("id") for a in (m.get("attachments") or {}).get("data", [])]), "")
+            except Blad:
+                continue
+            if post:
+                break
+    else:
+        post = graph("POST", w["wersja"], f"{w['strona']}/feed", token, message=w["opis"], published="false",
+                     scheduled_publish_time=str(w["termin"]), unpublished_content_type="SCHEDULED",
+                     **{f"attached_media[{i}]": json.dumps({"media_fbid": z}) for i, z in enumerate(material.split(","))})["id"]
+        link = "https://www.facebook.com/" + post.replace("_", "/posts/", 1)
+    wynik = {"stan": "opublikowane", "media": post or material, "link": link, "blad": "",
+             "uwaga": f"Zaplanowane na Facebooku na {time.strftime('%d.%m %H:%M', time.localtime(w['termin']))}."}
+    if w.get("komentarz"):
+        try:
+            if not post:
+                raise Blad("nie znalazłem posta na liście czekających")
+            graph("POST", w["wersja"], f"{post}/comments", token, message=w["komentarz"])
+        except Blad as e:
+            wynik["uwaga"] += f" Pierwszy komentarz nie dodany ({e}), dodaj go ręcznie."
+    return wynik
+
+
+def relacja_fb(w: dict, token: str) -> str:
+    """Ta sama relacja na Stronie. Błąd nie psuje relacji na Instagramie; wynik: uwaga (pusta = jest)."""
+    try:
+        z = zdjecie_na_stronie(w, token, pliki_wpisu(w)[0])
+        graph("POST", w["wersja"], f"{w['strona']}/photo_stories", token, photo_id=z)
+        return ""
+    except Exception as e:  # noqa: BLE001
+        return f"Relacja na Facebooku nie dodana ({e})."[:300]
 
 
 # --- obrót --------------------------------------------------------------------------------------------------------
@@ -231,6 +389,13 @@ MAKS_PROB = 6  # przejściowe błędy (sieć, 5xx) – potem „błąd” i alar
 
 def juz_jest(w: dict, token: str) -> dict | None:
     """Czy rolka z tym opisem już jest na Instagramie (po przerwanej publikacji). Porównanie początku opisu."""
+    if w.get("typ", "").startswith("fb-"):
+        try:
+            m = fb_ten_sam(w, fb_czekajace(w, token))
+        except Blad:
+            return None
+        return m and {"stan": "opublikowane", "media": m["id"], "link": "https://www.facebook.com/" + m["id"].replace("_", "/posts/", 1),
+                      "blad": "", "uwaga": "Ten post już czeka na Facebooku."}
     try:
         d = graph("GET", w["wersja"], f"{w['ig']}/media", token, fields="id,caption,permalink,timestamp", limit="15")
     except Blad:
