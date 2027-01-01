@@ -2,13 +2,13 @@
 
 Automat publikuje zaplanowane rolki o terminie (laptop może być wyłączony). Treść kolejki jest zaszyfrowana.
 
-Odświeżone: 01.01.2027 18:07
+Odświeżone: 01.01.2027 18:08
 
 | Termin | Stan | Post |
 |---|---|---|
 | pt 01.01 17:00 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/DhqI6xRyR1K/) |
 | pt 01.01 18:00 | ✅ opublikowana | [otwórz](https://www.instagram.com/p/DhqPxxRIUNb/) |
-| pt 01.01 18:01 | publikuję |  |
+| pt 01.01 18:01 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/DhqS5bjMBuE/) |
 | pt 01.01 19:01 | czeka |  |
 | sob 02.01 04:00 | czeka |  |
 | nd 03.01 04:00 | czeka |  |
