@@ -124,6 +124,17 @@ def graph(metoda: str, wersja: str, sciezka: str, token: str, **pola) -> dict:
     return dane
 
 
+def kontener_ig(w: dict, token: str, **pola) -> dict:
+    """Kontener posta. Gdy Instagram odrzuci współtwórcę albo oznaczenie (np. konto zmieniło nazwę), post powstaje bez nich (1.01.2027)."""
+    try:
+        return graph("POST", w["wersja"], f"{w['ig']}/media", token, **pola)
+    except Blad as e:
+        if not e.pewny or e.kod == 190 or not {"collaborators", "user_tags"} & set(pola):
+            raise
+        log(f"Instagram nie przyjął współtwórcy albo oznaczenia ({e}) – bez nich")
+        return graph("POST", w["wersja"], f"{w['ig']}/media", token, **{k: v for k, v in pola.items() if k not in ("collaborators", "user_tags")})
+
+
 PUBLICZNE = "publiczne"  # wydanie na pliki wystawiane na kilka minut, żeby Instagram je pobrał (video_url, cover_url)
 
 
@@ -165,13 +176,13 @@ def przygotuj_kontener(w: dict, token: str) -> tuple[str, bool]:
             wystawione.append(jpg.name)
         for proba in range(1, 4):
             try:
-                k = graph("POST", w["wersja"], f"{w['ig']}/media", token, **pola)
+                k = kontener_ig(w, token, **pola)
             except Blad as e:
                 if "cover_url" not in pola or not e.pewny:
                     raise
                 log(f"Instagram nie przyjął okładki ({e}) – bez niej")
                 pola.pop("cover_url")
-                k = graph("POST", w["wersja"], f"{w['ig']}/media", token, **pola)
+                k = kontener_ig(w, token, **pola)
             log(f"kontener {k['id']} (próba {proba}), Instagram pobiera plik")
             start = teraz()
             while True:
@@ -296,21 +307,23 @@ def przygotuj_inne(w: dict, token: str) -> tuple[str, bool]:
         czekaj_na_kontener(w, token, k)
         return k, False
     dodatki, jedno, dzieci = dict(w.get("dodatki") or {}), len(adresy) == 1, []
+    wsp = {k: v for k, v in dodatki.items() if k == "collaborators"}
     for i, a in enumerate(adresy):
-        pola = {"image_url": a, **({"caption": w["opis"]} if jedno else {"is_carousel_item": "true"})}
+        pola = {"image_url": a, **({"caption": w["opis"]} if jedno else {"is_carousel_item": "true"}), **(wsp if jedno else {})}
         ozn = {"user_tags": dodatki["user_tags"]} if i == 0 and dodatki.get("user_tags") else {}
         try:
             dzieci.append(graph("POST", w["wersja"], f"{w['ig']}/media", token, **pola, **ozn)["id"])
         except Blad as e:
-            if not ozn or not e.pewny:
+            if not (ozn or "collaborators" in pola) or not e.pewny:
                 raise
             log(f"Instagram nie przyjął oznaczenia ({e}) – bez niego")
+            pola.pop("collaborators", None)
             dzieci.append(graph("POST", w["wersja"], f"{w['ig']}/media", token, **pola)["id"])
     for d in dzieci:
         czekaj_na_kontener(w, token, d)
     if jedno:
         return dzieci[0], False
-    k = graph("POST", w["wersja"], f"{w['ig']}/media", token, media_type="CAROUSEL", children=",".join(dzieci), caption=w["opis"])["id"]
+    k = kontener_ig(w, token, media_type="CAROUSEL", children=",".join(dzieci), caption=w["opis"], **wsp)["id"]
     czekaj_na_kontener(w, token, k)
     return k, False
 
