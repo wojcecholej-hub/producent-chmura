@@ -6,7 +6,7 @@ Odświeżone: 01.01.2027 17:03
 
 | Termin | Stan | Post |
 |---|---|---|
-| pt 01.01 17:00 | publikuję |  |
+| pt 01.01 17:00 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/DhqI6xRyR1K/) |
 | pt 01.01 18:00 | czeka |  |
 | pt 01.01 18:01 | czeka |  |
 | pt 01.01 19:01 | czeka |  |
