@@ -2,7 +2,7 @@
 
 Automat publikuje zaplanowane rolki o terminie (laptop może być wyłączony). Treść kolejki jest zaszyfrowana.
 
-Odświeżone: 01.01.2027 19:04
+Odświeżone: 01.01.2027 22:49
 
 | Termin | Stan | Post |
 |---|---|---|
@@ -17,12 +17,14 @@ Odświeżone: 01.01.2027 19:04
 | pon 04.01 12:00 | czeka |  |
 | wt 05.01 04:00 | czeka |  |
 | wt 05.01 10:00 | czeka |  |
+| wt 05.01 17:00 | czeka |  |
 | śr 06.01 04:00 | czeka |  |
 | śr 06.01 10:00 | czeka |  |
 | czw 07.01 04:00 | czeka |  |
 | czw 07.01 18:00 | czeka |  |
 | pt 08.01 04:00 | czeka |  |
 | pt 08.01 10:00 | czeka |  |
+| pt 08.01 17:00 | czeka |  |
 | sob 09.01 04:00 | czeka |  |
 | nd 10.01 04:00 | czeka |  |
 | nd 10.01 10:00 | czeka |  |
@@ -36,6 +38,7 @@ Odświeżone: 01.01.2027 19:04
 | czw 14.01 18:00 | czeka |  |
 | pt 15.01 04:00 | czeka |  |
 | pt 15.01 10:00 | czeka |  |
+| pt 15.01 17:00 | czeka |  |
 | sob 16.01 04:00 | czeka |  |
 | sob 16.01 10:00 | czeka |  |
 | nd 17.01 04:00 | czeka |  |
