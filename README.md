@@ -9,7 +9,7 @@ Odświeżone: 01.01.2027 19:04
 | pt 01.01 17:00 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/DhqI6xRyR1K/) |
 | pt 01.01 18:00 | ✅ opublikowana | [otwórz](https://www.instagram.com/p/DhqPxxRIUNb/) |
 | pt 01.01 18:01 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/DhqS5bjMBuE/) |
-| pt 01.01 19:01 | publikuję |  |
+| pt 01.01 19:01 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/DhqWxYlScOh/) |
 | sob 02.01 04:00 | czeka |  |
 | nd 03.01 04:00 | czeka |  |
 | nd 03.01 10:00 | czeka |  |
