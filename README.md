@@ -8,7 +8,7 @@ Odświeżone: 01.01.2027 18:03
 |---|---|---|
 | pt 01.01 17:00 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/DhqI6xRyR1K/) |
 | pt 01.01 18:00 | ✅ opublikowana | [otwórz](https://www.instagram.com/p/DhqPxxRIUNb/) |
-| pt 01.01 18:01 | czeka |  |
+| pt 01.01 18:01 | przygotowuję |  |
 | pt 01.01 19:01 | czeka |  |
 | sob 02.01 04:00 | czeka |  |
 | nd 03.01 04:00 | czeka |  |
