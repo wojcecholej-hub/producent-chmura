@@ -11,7 +11,7 @@ Odświeżone: 02.01.2027 18:04
 | pt 01.01 18:01 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/DhqS5bjMBuE/) |
 | pt 01.01 19:01 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/DhqWxYlScOh/) |
 | sob 02.01 04:00 | ✅ opublikowana | [otwórz](https://www.facebook.com/247921531918002/posts/1841282478001182) |
-| sob 02.01 18:01 | publikuję |  |
+| sob 02.01 18:01 | ✅ opublikowana | [otwórz](https://www.instagram.com/reel/Dhs0r1jBRbh/) |
 | nd 03.01 04:00 | czeka |  |
 | nd 03.01 10:00 | czeka |  |
 | pon 04.01 04:00 | czeka |  |
